@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Digital Vending Solutions — Premium Vending Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --gold: #00E5FF;
+    --gold-light: #B2F5FF;
+    --gold-dark: #0099BB;
+    --ink: #05081A;
+    --warm-white: #F0F4FF;
+    --cream: #E2E9FF;
+    --steel: #1E2340;
+    --muted: #5A6490;
+    --accent: #7C3AED;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--warm-white);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 5%;
+    background: rgba(250, 248, 244, 0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(200, 168, 75, 0.2);
+  }
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.4rem;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold-dark); }
+  .nav-cta {
+    background: var(--gold);
+    color: var(--ink);
+    border: none;
+    padding: 0.6rem 1.4rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: background 0.2s, transform 0.15s;
+    text-decoration: none;
+  }
+  .nav-cta:hover { background: var(--gold-dark); color: var(--warm-white); transform: translateY(-1px); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    padding: 8rem 5% 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, #05081A 0%, #0D1033 55%, #3B0764 100%);
+  }
+  .hero-pattern {
+    position: absolute; inset: 0; opacity: 0.04;
+    background-image: repeating-linear-gradient(
+      45deg, var(--gold) 0px, var(--gold) 1px, transparent 1px, transparent 40px
+    );
+  }
+  .hero-glow {
+    position: absolute; top: 20%; right: 10%; width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(0,229,255,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 680px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(0,229,255,0.12);
+    border: 1px solid rgba(0,229,255,0.4);
+    color: var(--gold-light);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-badge::before { content: '●'; font-size: 0.5rem; }
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(3rem, 6vw, 5.5rem);
+    line-height: 1.05;
+    color: var(--warm-white);
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+  h1 em { color: var(--gold); font-style: italic; }
+  .hero-sub {
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: rgba(250,248,244,0.65);
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+  .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; animation: fadeUp 0.7s 0.3s ease both; }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--ink);
+    border: none;
+    padding: 0.9rem 2rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    border-radius: 2px;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    transition: all 0.2s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent;
+    color: var(--warm-white);
+    border: 1px solid rgba(250,248,244,0.3);
+    padding: 0.9rem 2rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    border-radius: 2px;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    transition: all 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-stats {
+    position: absolute; bottom: 5%; right: 5%;
+    display: flex; gap: 2rem;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.72rem;
+    color: rgba(250,248,244,0.5);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 0.25rem;
+  }
+
+  /* SECTIONS */
+  section { padding: 6rem 5%; }
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold-dark);
+    margin-bottom: 0.75rem;
+  }
+  h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: 1rem;
+  }
+  h2 em { font-style: italic; color: var(--gold-dark); }
+
+  /* SERVICES */
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5px;
+    margin-top: 4rem;
+    background: rgba(0,229,255,0.15);
+    border: 1.5px solid rgba(0,229,255,0.15);
+  }
+  .service-card {
+    background: var(--warm-white);
+    padding: 2.5rem;
+    transition: background 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0;
+    width: 0; height: 2px;
+    background: var(--gold);
+    transition: width 0.3s;
+  }
+  .service-card:hover::after { width: 100%; }
+  .service-card:hover { background: #F5F0E8; }
+  .service-icon {
+    width: 48px; height: 48px;
+    background: var(--cream);
+    border: 1px solid rgba(0,229,255,0.3);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.5rem;
+    font-size: 1.4rem;
+  }
+  .service-card h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem;
+    margin-bottom: 0.75rem;
+    color: var(--ink);
+  }
+  .service-card p {
+    font-size: 0.9rem;
+    line-height: 1.7;
+    color: var(--muted);
+    font-weight: 300;
+  }
+
+  /* WHY US */
+  .why-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+    margin-top: 4rem;
+  }
+  .why-visual {
+    background: var(--ink);
+    border-radius: 4px;
+    padding: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .why-visual::before {
+    content: '';
+    position: absolute; top: -50%; right: -50%;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(0,229,255,0.15) 0%, transparent 60%);
+  }
+  .machine-graphic {
+    position: relative; z-index: 1;
+    display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  }
+  .machine-body {
+    width: 160px;
+    background: var(--steel);
+    border-radius: 8px 8px 4px 4px;
+    border: 2px solid rgba(0,229,255,0.3);
+    overflow: hidden;
+  }
+  .machine-top {
+    background: rgba(0,229,255,0.2);
+    border-bottom: 1px solid rgba(0,229,255,0.3);
+    padding: 0.75rem;
+    text-align: center;
+    font-size: 0.6rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .machine-screen {
+    background: #0a1a10;
+    padding: 1rem;
+    margin: 0.75rem;
+    border-radius: 4px;
+    border: 1px solid rgba(0,229,255,0.2);
+  }
+  .screen-line {
+    height: 2px;
+    background: rgba(0,229,255,0.4);
+    border-radius: 1px;
+    margin-bottom: 0.5rem;
+  }
+  .screen-line.active { background: var(--gold); }
+  .product-slots { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 4px; padding: 0 0.75rem 0.75rem; }
+  .slot { background: rgba(0,229,255,0.06); border: 1px solid rgba(0,229,255,0.15); border-radius: 2px; height: 28px; display: flex; align-items: center; justify-content: center; font-size: 0.65rem; }
+  .machine-base {
+    width: 180px;
+    background: var(--steel);
+    height: 12px;
+    border-radius: 0 0 4px 4px;
+    border: 2px solid rgba(0,229,255,0.2);
+    border-top: none;
+  }
+  .machine-label {
+    color: var(--gold);
+    font-family: 'DM Serif Display', serif;
+    font-size: 1rem;
+    letter-spacing: 0.05em;
+    margin-top: 1rem;
+  }
+  .feature-list { list-style: none; }
+  .feature-list li {
+    display: flex; align-items: flex-start; gap: 1rem;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid var(--cream);
+  }
+  .feature-list li:last-child { border-bottom: none; }
+  .feature-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem;
+    color: var(--gold);
+    line-height: 1;
+    min-width: 32px;
+  }
+  .feature-text h4 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+    color: var(--ink);
+  }
+  .feature-text p {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.6;
+    font-weight: 300;
+  }
+
+  /* PRODUCTS */
+  .products-section { background: var(--ink); }
+  .products-section .section-label { color: var(--gold); }
+  .products-section h2 { color: var(--warm-white); }
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 3rem;
+  }
+  .product-pill {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(0,229,255,0.2);
+    border-radius: 100px;
+    padding: 0.75rem 1.5rem;
+    display: flex; align-items: center; gap: 0.75rem;
+    font-size: 0.88rem;
+    color: rgba(250,248,244,0.8);
+    transition: all 0.2s;
+    cursor: default;
+  }
+  .product-pill:hover {
+    background: rgba(0,229,255,0.1);
+    border-color: var(--gold);
+    color: var(--gold-light);
+  }
+  .product-pill span { font-size: 1.1rem; }
+
+  /* TESTIMONIALS */
+  .testimonials-wrap {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-top: 4rem;
+  }
+  .testimonial {
+    background: var(--cream);
+    padding: 2rem;
+    border-radius: 4px;
+    position: relative;
+  }
+  .quote-mark {
+    font-family: 'DM Serif Display', serif;
+    font-size: 4rem;
+    color: var(--gold);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+    opacity: 0.5;
+  }
+  .testimonial-text {
+    font-size: 0.95rem;
+    line-height: 1.8;
+    color: var(--steel);
+    font-weight: 300;
+    margin-bottom: 1.5rem;
+  }
+  .testimonial-author {
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .author-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--gold-dark);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 600;
+    font-size: 0.8rem;
+    color: var(--warm-white);
+  }
+  .author-name { font-weight: 600; font-size: 0.88rem; color: var(--ink); }
+  .author-title { font-size: 0.78rem; color: var(--muted); margin-top: 0.1rem; }
+
+  /* CONTACT */
+  .contact-section {
+    background: var(--cream);
+  }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 5rem;
+    margin-top: 4rem;
+    align-items: start;
+  }
+  .contact-info h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem;
+    margin-bottom: 2rem;
+    color: var(--ink);
+  }
+  .contact-detail {
+    display: flex; gap: 1rem;
+    margin-bottom: 1.5rem;
+    align-items: flex-start;
+  }
+  .contact-icon {
+    width: 40px; height: 40px;
+    background: var(--ink);
+    border-radius: 2px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+    margin-top: 0.1rem;
+  }
+  .contact-detail-text strong {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.2rem;
+  }
+  .contact-detail-text span {
+    font-size: 0.95rem;
+    color: var(--ink);
+  }
+  .contact-form {
+    background: var(--warm-white);
+    padding: 2.5rem;
+    border-radius: 4px;
+    border: 1px solid rgba(0,229,255,0.2);
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-group { margin-bottom: 1.25rem; }
+  .form-group label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%;
+    background: var(--cream);
+    border: 1px solid rgba(0,229,255,0.2);
+    border-radius: 2px;
+    padding: 0.75rem 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--gold); }
+  .form-group textarea { resize: vertical; min-height: 110px; }
+  .form-submit {
+    width: 100%;
+    background: var(--ink);
+    color: var(--gold);
+    border: none;
+    padding: 1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: background 0.2s;
+  }
+  .form-submit:hover { background: var(--steel); }
+
+  /* FOOTER */
+  footer {
+    background: var(--ink);
+    padding: 3rem 5%;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+    border-top: 1px solid rgba(0,229,255,0.15);
+  }
+  .footer-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.2rem;
+    color: var(--warm-white);
+  }
+  .footer-logo span { color: var(--gold); }
+  .footer-copy {
+    font-size: 0.8rem;
+    color: rgba(250,248,244,0.4);
+  }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a {
+    font-size: 0.8rem;
+    color: rgba(250,248,244,0.5);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .why-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .hero-stats { position: static; margin-top: 3rem; }
+    .hero { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Digital <span>Vending Solutions</span></div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get a Quote</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-pattern"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <div class="hero-badge">Premium Vending Solutions</div>
+    <h1>Smart Vending,<br><em>Seamlessly</em> Placed.</h1>
+    <p class="hero-sub">We place, stock, and maintain fully-managed vending machines for offices, gyms, schools, and commercial spaces — at zero cost to you.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn-primary">Request a Machine →</a>
+      <a href="#services" class="btn-outline">Our Services</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat"><div class="stat-num">98%</div><div class="stat-label">Uptime Rate</div></div>
+    <div class="stat"><div class="stat-num">24/7</div><div class="stat-label">Support</div></div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-label">What We Offer</div>
+  <h2>Full-Service <em>Vending</em> Solutions</h2>
+  <p style="font-size:1rem; color:var(--muted); max-width:520px; line-height:1.7; font-weight:300; margin-top:0.75rem;">
+    From installation to restocking, we handle everything — so you can focus on what matters.
+  </p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">🏢</div>
+      <h3>Free Placement</h3>
+      <p>We install machines at no cost. All we ask is a suitable space and access to a standard outlet. No contracts, no risk.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📦</div>
+      <h3>Regular Restocking</h3>
+      <p>Our team monitors inventory in real-time and restocks before items run out. No empty slots, ever.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">🔧</div>
+      <h3>Full Maintenance</h3>
+      <p>All repairs, cleaning, and upkeep are handled by our technicians — fast response, zero downtime philosophy.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">📊</div>
+      <h3>Custom Selections</h3>
+      <p>Tell us what your team or customers love. We curate product selections to match your location's preferences.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💳</div>
+      <h3>Cashless Payments</h3>
+      <p>All machines accept cards, contactless, and mobile pay. No cash required — frictionless for everyone.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">💰</div>
+      <h3>Revenue Sharing</h3>
+      <p>High-traffic locations earn a percentage of sales. Your space works for you — passively and profitably.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="about" style="background: var(--cream);">
+  <div class="section-label">Why Choose Us</div>
+  <h2>The <em>Smarter</em> Vending Partner</h2>
+  <div class="why-grid">
+    <div class="why-visual">
+      <div class="machine-graphic">
+        <div class="machine-body">
+          <div class="machine-top">Digital Vending</div>
+          <div class="machine-screen">
+            <div class="screen-line active"></div>
+            <div class="screen-line"></div>
+            <div class="screen-line active"></div>
+          </div>
+          <div class="product-slots">
+            <div class="slot">🥤</div><div class="slot">🍫</div><div class="slot">🥨</div>
+            <div class="slot">🍪</div><div class="slot">💧</div><div class="slot">🍬</div>
+            <div class="slot">🥤</div><div class="slot">🍫</div><div class="slot">🥜</div>
+          </div>
+        </div>
+        <div class="machine-base"></div>
+        <div class="machine-label">Always Stocked. Always On.</div>
+      </div>
+    </div>
+    <div>
+      <ul class="feature-list">
+        <li>
+          <div class="feature-num">01</div>
+          <div class="feature-text">
+            <h4>Zero Upfront Cost</h4>
+            <p>No purchase, no lease — we bring the machine and handle everything. You provide the space.</p>
+          </div>
+        </li>
+        <li>
+          <div class="feature-num">02</div>
+          <div class="feature-text">
+            <h4>Smart Inventory Monitoring</h4>
+            <p>Real-time data means we know what's running low before you do. No empty shelves, no missed sales.</p>
+          </div>
+        </li>
+        <li>
+          <div class="feature-num">03</div>
+          <div class="feature-text">
+            <h4>Rapid Response Support</h4>
+            <p>Our local technicians are dispatched within hours. Most issues are resolved same-day.</p>
+          </div>
+        </li>
+        <li>
+          <div class="feature-num">04</div>
+          <div class="feature-text">
+            <h4>Healthy & Diverse Options</h4>
+            <p>From protein bars and fresh items to traditional snacks — we cater to every preference and dietary need.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products" class="products-section">
+  <div class="section-label">What We Stock</div>
+  <h2 style="color:var(--warm-white);">Something for <em>Everyone</em></h2>
+  <p style="font-size:1rem; color:rgba(250,248,244,0.5); max-width:480px; line-height:1.7; font-weight:300; margin-top:0.75rem;">
+    Our machines carry a curated mix of snacks, drinks, and essentials — tailored to your location.
+  </p>
+  <div class="products-grid">
+    <div class="product-pill"><span>🥤</span> Soft Drinks & Juices</div>
+    <div class="product-pill"><span>💧</span> Bottled Water</div>
+    <div class="product-pill"><span>☕</span> Coffee & Energy Drinks</div>
+    <div class="product-pill"><span>🍫</span> Chocolate & Candy</div>
+    <div class="product-pill"><span>🥨</span> Chips & Pretzels</div>
+    <div class="product-pill"><span>🥜</span> Nuts & Trail Mix</div>
+    <div class="product-pill"><span>🍪</span> Cookies & Crackers</div>
+    <div class="product-pill"><span>🥗</span> Healthy Snacks</div>
+    <div class="product-pill"><span>🍱</span> Fresh Food (select locations)</div>
+    <div class="product-pill"><span>💊</span> Over-the-Counter Items</div>
+    <div class="product-pill"><span>🧴</span> Personal Care Essentials</div>
+    <div class="product-pill"><span>⚡</span> Protein & Nutrition Bars</div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="section-label">Get In Touch</div>
+  <h2>Ready to Get a <em>Machine?</em></h2>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h3>We're here to help you find the right vending solution for your space.</h3>
+      <div class="contact-detail">
+        <div class="contact-icon">📞</div>
+        <div class="contact-detail-text">
+          <strong>Phone</strong>
+          <span>(929) 575-2342</span>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">✉️</div>
+        <div class="contact-detail-text">
+          <strong>Email</strong>
+          <span>digitalvendingsolutions@gmail.com</span>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">📍</div>
+        <div class="contact-detail-text">
+          <strong>Service Area</strong>
+          <span>Manhattan, Brooklyn, Queens, The Bronx & Staten Island</span>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">🕐</div>
+        <div class="contact-detail-text">
+          <strong>Hours</strong>
+          <span>Mon–Fri: 8am–6pm &nbsp;|&nbsp; Emergency: 24/7</span>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" placeholder="Jane">
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" placeholder="Smith">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email Address</label>
+        <input type="email" placeholder="jane@company.com">
+      </div>
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" placeholder="(555) 000-0000">
+      </div>
+      <div class="form-group">
+        <label>Location Type</label>
+        <select>
+          <option value="" disabled selected>Select your location type</option>
+          <option>Office Building</option>
+          <option>Gym / Fitness Center</option>
+          <option>School / University</option>
+          <option>Hotel / Hospitality</option>
+          <option>Healthcare Facility</option>
+          <option>Retail / Shopping</option>
+          <option>Manufacturing / Warehouse</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="Tell us about your space, foot traffic, and any product preferences..."></textarea>
+      </div>
+      <button class="form-submit">Send Request →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Digital <span>Vending Solutions</span></div>
+  <div class="footer-copy">© 2025 Digital Vending Solutions. All rights reserved.</div>
+  <div class="footer-links">
+    <a href="#services">Services</a>
+    <a href="#products">Products</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+</body>
+</html>
